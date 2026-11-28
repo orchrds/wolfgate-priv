@@ -1,2 +1,2 @@
-Urine: Urine
-Piss: It's piss.
+Urine = Urine
+Piss = It's piss.

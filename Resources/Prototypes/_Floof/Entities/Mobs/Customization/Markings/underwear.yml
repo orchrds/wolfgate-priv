@@ -1,0 +1,13 @@
+- type: marking
+  id: UnderwearClassicpantiescow
+  bodyPart: UndergarmentBottom
+  markingCategory: UndergarmentBottom
+  speciesRestriction: [Human]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+        color: "#FFFFFF"
+  sprites:
+  - sprite: _Floof/Mobs/Customization/underwear.rsi
+    state: panties_cow
