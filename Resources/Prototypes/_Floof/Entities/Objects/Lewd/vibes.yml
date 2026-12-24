@@ -1,7 +1,13 @@
+# WOLFGATE(AdultContent): adult items from Panta-Rhei
+# Commit ee9759ff3cd1a71023b86c0eec00bb6c2afd7475 of Euphoria-Station/Panta-Rhei, AGPL-3.0. Each prototype is only the plain
+# wrapping; WGAdultContent holds what is inside, for players with Adult content on.
+
+# Without the switch that starts them upstream: its sound has no stated source or license.
+
 - type: entity
-  parent: BaseItem
-  id: BaseVibe
   abstract: true
+  parent: WGAdultItemBase
+  id: BaseVibe
   components:
   - type: PhysicalComposition
     materialComposition:
@@ -9,125 +15,78 @@
       Steel: 25
   - type: StaticPrice
     price: 100
-  ## SOUND NOT ACTUALLY ADDED AND I'M LAZY SO I'M JUST COMMENTING IT OUT SO IT STOPS THROWING ERRORS
-  #- type: ItemToggle
-  #- type: ItemToggleActiveSound
-  #  activeSound:
-  #    path: /Audio/_Floof/Lewd/vibrate_loop.ogg
-  - type: UseDelay
-    delay: 1.0
-  - type: Appearance
   - type: MeleeWeapon
     wideAnimationRotation: 180
     attackRate: 1
     angle: 90
-    #heavyStaminaCost: 2.5
-    #heavyDamageBaseModifier: 1.50
     damage:
       types:
         Blunt: 1
   - type: StaminaDamageOnHit
     damage: 10
-  - type: DamageOtherOnHit
-    damage:
-      types:
-        Stamina: 5
-  - type: GenericVisualizer
-    visuals:
-      enum.ToggleableVisuals.Enabled:
-        on:
-          True: { visible: true }
-          False: { visible: false }
-        base:
-          True: { visible: false }
-          False: { visible: true }
 
 - type: entity
   parent: BaseVibe
   id: LewdWand
-  name: magic wand
-  description: A magic wand! This one casts spells of pleasure!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/magic_wand.rsi
-    layers:
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-LewdWand
+      sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/magic_wand.rsi
+      layers:
       - state: magicwand_off
-        map: ["base"]
-      - state: magicwand_medium
-        map: ["on"]
-        visible: false
 
 - type: entity
   parent: BaseVibe
   id: LewdVibeGreen
-  name: tentacle vibrator
-  description: A green vibrator in the shape of a tentacle.
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_green.rsi
-    layers:
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-LewdVibeGreen
+      sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_green.rsi
+      layers:
       - state: vibrator_green_off
-        map: ["base"]
-      - state: vibrator_green_medium
-        map: ["on"]
-        visible: false
 
 - type: entity
   parent: BaseVibe
   id: LewdVibeTeal
-  name: teal vibrator
-  description: A teal vibrator with a bolbous look.
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_teal.rsi
-    layers:
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-LewdVibeTeal
+      sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_teal.rsi
+      layers:
       - state: vibrator_teal_off
-        map: ["base"]
-      - state: vibrator_teal_medium
-        map: ["on"]
-        visible: false
 
 - type: entity
   parent: BaseVibe
   id: LewdVibePink
-  name: pink vibrator
-  description: A common pink vibrator.
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_pink.rsi
-    layers:
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-LewdVibePink
+      sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_pink.rsi
+      layers:
       - state: vibrator_pink_off
-        map: ["base"]
-      - state: vibrator_pink_medium
-        map: ["on"]
-        visible: false
 
 - type: entity
   parent: BaseVibe
   id: LewdVibeRed
-  name: beaded vibrator
-  description: A red vibrator with different sized beads.
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_red.rsi
-    layers:
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-LewdVibeRed
+      sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_red.rsi
+      layers:
       - state: vibrator_red_off
-        map: ["base"]
-      - state: vibrator_red_medium
-        map: ["on"]
-        visible: false
 
 - type: entity
   parent: BaseVibe
   id: LewdVibeYellow
-  name: yellow vibrator
-  description: A yellow vibrator in the shape of an egg.
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_yellow.rsi
-    layers:
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-LewdVibeYellow
+      sprite: _Floof/Objects/Fun/Lewd/Toys/Vibes/vibrator_yellow.rsi
+      layers:
       - state: vibrator_yellow_off
-        map: ["base"]
-      - state: vibrator_yellow_medium
-        map: ["on"]
-        visible: false

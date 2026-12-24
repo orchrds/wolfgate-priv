@@ -22,11 +22,11 @@ flavor-complex-corncob = like a sick joke
 flavor-complex-gunmetal = bittersweet and creamy
 flavor-complex-lemondrop = refreshingly tart
 flavor-complex-greengrass = like a holiday in the sun
-# flavor-complex-daiquiri = fashionable
+flavor-complex-daiquiri = fashionable
 flavor-complex-arsonistsbrew = like ash and flame
 flavor-complex-dulleavene = ominous
 
-## ice cream
+# WOLFGATE(DrinkPorts) START: frozen treat flavors from Delta-V
 flavor-complex-tart = tart
 flavor-complex-icecream-apple-caramel = like apple pie
 flavor-complex-icecream-caramel-fudge = like a liquid caramel brownie
@@ -35,4 +35,5 @@ flavor-complex-icecream-cookiedough = like a weekend at grandma's
 flavor-complex-icecream-neapolitan = like chocolate, vanillia, and cherry
 flavor-complex-icecream-rockyroad = like a bumpy highway
 flavor-complex-icecream-tower = like a tower of power
-flavor-complex-sherbert-rainbow = like a rainbow of flavors
+flavor-complex-icecream-rainbow = like a rainbow of flavors
+# WOLFGATE END

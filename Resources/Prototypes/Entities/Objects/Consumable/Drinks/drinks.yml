@@ -1687,6 +1687,7 @@
         reagents:
         - ReagentId: Sake
           Quantity: 30
+  # WOLFGATE(DrinkPorts): fill-level sprite from upstream #33570
   - type: Icon
     sprite: Objects/Consumable/Drinks/sakeglass.rsi
     state: icon
@@ -2307,6 +2308,7 @@
     sprite: Objects/Consumable/Drinks/xenobasher.rsi
     state: icon
 
+# WOLFGATE(DrinkPorts) START: upstream cocktail glasses
 - type: entity
   parent: DrinkGlass
   id: DrinkCaipirinha
@@ -2482,6 +2484,7 @@
   - type: Icon
     sprite: Objects/Consumable/Drinks/whiskeysour.rsi
     state: icon
+# WOLFGATE END
 
 # TODO: MOVE
 

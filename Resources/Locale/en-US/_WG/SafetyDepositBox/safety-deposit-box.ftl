@@ -41,6 +41,7 @@ safety-deposit-console-error-no-character-data = Error: Could not load character
 safety-deposit-console-error-no-bank-account = Error: No bank account found.
 safety-deposit-console-error-insufficient-funds = Insufficient funds. You need ${$cost}, but only have ${$bank} in bank and ${$savings} in savings.
 safety-deposit-console-error-transaction-failed = Transaction failed.
+safety-deposit-console-error-save-item = Couldn't save {THE($item)}. Nothing was deposited. Remove it and try again.
 safety-deposit-console-purchase-success = Safety deposit box purchased! Box ID: {$id}...
 safety-deposit-console-error-no-box-in-slot = Please insert a safety deposit box.
 safety-deposit-console-error-invalid-box = Invalid safety deposit box.
@@ -60,6 +61,10 @@ safety-deposit-console-withdraw-refused = Safety deposit box retrieved. {$count 
     [one] One item can no longer be stored in it and was left at your feet.
    *[other] {$count} items can no longer be stored in it and were left at your feet.
 }
+safety-deposit-console-withdraw-failed = {$count ->
+    [one] One item couldn't be taken out and is still stored. Please tell staff.
+   *[other] {$count} items couldn't be taken out and are still stored. Please tell staff.
+}
 
 # Examine text
 safety-deposit-stored-examine = [color=gray]This item has a signature on it that indicates that it was at one point stowed in a deposit box.[/color]
@@ -75,7 +80,6 @@ safety-deposit-refused-component-subdermalimplant = Implants
 safety-deposit-refused-component-implanter = Implanters
 safety-deposit-refused-component-safetydepositbox = Safety deposit boxes
 safety-deposit-refused-component-shipyardvoucher = Shipyard vouchers
-safety-deposit-refused-component-secretstash = Secret stashes (plushies and the like)
 safety-deposit-refused-component-overwatchconsole = Overwatch consoles
 safety-deposit-refused-component-ghostrolemobspawner = Ghostrole spawners (such as reinforcement radios)
 safety-deposit-refused-component-doorremote = Door remotes

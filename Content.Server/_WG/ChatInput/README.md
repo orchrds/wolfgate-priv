@@ -38,10 +38,12 @@ Beside the input:
   in orange, and red past the limit (`WGChatRemaining`). "Show characters left" in Options makes it always or never;
 - the compose button opens the composer, `WGChatComposeWindow`. It is held down while a composer is open, and pressing it
   again closes the composer, which keeps its draft (`ChatInputBox.WgToggleComposer`);
+- the emoji button opens ColoTalk's emoji picker (`WGEmojiPicker`, NanoChat) and puts the pick in at the cursor. It
+  shows only while the message goes to LOOC or OOC, the game chat that takes emoji (`ChatInputBox.WgUpdateEmojiButton`);
 - the help button opens `WGChatHelpPopup`: the channel prefixes, radio keys, emphasis syntax and the input's keys;
 - the filter button has a tooltip.
 
-The compose, help and filter buttons are one strip (`ChatInputBox.WgButtons`): no gaps, each its icon and a 5 px margin, drawn
+The compose, emoji, help and filter buttons are one strip (`ChatInputBox.WgButtons`): no gaps, each its icon and a 5 px margin, drawn
 as pieces of one bar with only the ends rounded (`WgStripBox`). The row is lined up in `ChatInputBox.WgEvenRow`: the
 three take the size of the largest of them, and the channel selector and a one-line input take their height.
 Everything beside the input sits at the bottom of the row, so the buttons stay where they are while the input grows
@@ -55,7 +57,8 @@ A message that isn't sent stays where it was typed, and that box flashes red and
 - What the client can tell is caught before anything is sent: over the limit, nothing to send, a channel the body
   can't use, or OOC or LOOC switched off (`ChatUIController.WgCannotSend`).
 - The server tells the sender's client with `WGChatRefusedEvent` (`WGChatRefusalSystem`, `IChatManager.WgRefuse`) when
-  it refuses: the count or size rate limit, a length limit, a body that can't speak or emote (muted, say), and a
+  it refuses: the count or size rate limit, a length limit, a body that can't speak or emote (muted, say), a message
+  with nothing left once its emoji or tags are taken out, and a
   subtle emote's own checks. The client remembers the last message it sent for three seconds
   (`ChatUIController.WgOnRefused`) and puts it back: into the chat box if that is still empty, or into a reopened
   composer set as it was. The event carries no text, so a refusal of something else within those seconds, such as a
@@ -68,6 +71,10 @@ Shift+Enter, as in the chat box) starts a new line and Ctrl+Enter sends. Closed 
 and channel apart from the chat box (`ChatUIController.WgComposerDraft`), and the next composer starts from it; nothing
 goes back into the chat box. With no draft of its own it takes the chat box's when it opens. Writing in it shows the
 typing indicator, as the chat box does.
+
+The editor in the window is `WGComposer`, a control that other windows can use: the text box, the emphasis buttons, an
+optional preview, the characters-left counter and Send. The window adds the channel and target lists, the notes under
+the text box and the typing indicator.
 
 - It picks its own channel from a list at the top right, starting on the chat box's. The list has the player's radio
   channels under Radio, in the channel selector's order, and a message sent on one goes out with its key
@@ -177,6 +184,7 @@ render it; a `wgIcon` points at `/Textures/_WG/FontAwesome/Solid/<name>.svg.192d
 - [`Content.Client/_WG/ChatInput/WGChatInputEdit.cs`](../../../Content.Client/_WG/ChatInput/WGChatInputEdit.cs)
 - [`Content.Client/_WG/ChatInput/WGChatPreview.cs`](../../../Content.Client/_WG/ChatInput/WGChatPreview.cs)
 - [`Content.Client/_WG/ChatInput/WGChatRefusedSystem.cs`](../../../Content.Client/_WG/ChatInput/WGChatRefusedSystem.cs)
+- [`Content.Client/_WG/ChatInput/WGComposer.cs`](../../../Content.Client/_WG/ChatInput/WGComposer.cs)
 - [`Content.Client/_WG/ChatInput/WGFormatButton.cs`](../../../Content.Client/_WG/ChatInput/WGFormatButton.cs)
 - [`Content.Client/_WG/ChatInput/WGIconOptionButton.cs`](../../../Content.Client/_WG/ChatInput/WGIconOptionButton.cs)
 - [`Content.Client/_WG/ChatInput/WGRemainingBar.cs`](../../../Content.Client/_WG/ChatInput/WGRemainingBar.cs)
@@ -231,6 +239,7 @@ render it; a `wgIcon` points at `/Textures/_WG/FontAwesome/Solid/<name>.svg.192d
   - a ghost's Local key opens dead chat
   - was input.Text.Length
   - Escape keeps the draft unless the player asked for it cleared
+  - this comes a frame late, after the compose window has said it is focused
 - [`Content.Server/Chat/Managers/ChatManager.cs`](../../Chat/Managers/ChatManager.cs): the sender's client puts the text back
 - [`Content.Server/Chat/Managers/ChatManager.RateLimit.cs`](../../Chat/Managers/ChatManager.RateLimit.cs): the sender's client is told, so it puts the text back
 - [`Content.Server/Chat/Managers/IChatManager.cs`](../../Chat/Managers/IChatManager.cs): tells the sender's client its message was refused

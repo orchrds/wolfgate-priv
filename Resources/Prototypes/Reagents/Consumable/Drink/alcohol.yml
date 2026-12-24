@@ -66,12 +66,14 @@
   physicalDesc: reagent-physical-desc-aromatic
   flavor: bluecuracao
   color: "#0099FF"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/curacaoglass.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: true
+  # WOLFGATE END
   metabolisms:
     Drink:
       effects:
@@ -80,6 +82,31 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.1
+
+- type: reagent
+  id: BlueHawaiian
+  name: reagent-name-blue-hawaiian
+  parent: BaseAlcohol
+  desc: reagent-desc-blue-hawaiian
+  physicalDesc: reagent-physical-desc-tropical
+  flavor: bluehawaiian
+  color: "#47687b"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/bluehawaiian.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  # WOLFGATE END
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.2
 
 - type: reagent
   id: Cognac
@@ -148,12 +175,22 @@
   meltingPoint: -114.1
   metabolisms:
     Alcohol:
-      metabolismRate: 2.5 # priv - i had to fuck it up to make it work with wolfchem, this makes it Actually 0.25
+      metabolismRate: 0.12 # WOLFGATE(WolfChem): was 0.5, drunk lasts while ethanol does and a drink lasts about twice as long as upstream
       effects:
+      # WOLFGATE(WolfChem): track alcohol tolerance and hangovers alongside the drunk timer
+      - !type:WGDose
+        profile: WGBarAlcohol
+      # WOLFGATE(WolfChem): a very drunk body clears faster, so spaced drinks don't pile up into poisoning
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThreshold
+          min: 18
+        reagent: Ethanol
+        amount: -0.02
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold
-          min: 15
+          min: 30 # WOLFGATE(WolfChem): was 15, raised since ethanol builds up further at the slower clearance
         - !type:OrganType
           type: Dwarf
           shouldHave: false
@@ -162,7 +199,7 @@
           shouldHave: false
         damage:
           types:
-            Poison: 0.5 # WOLFGATE(WolfChem): halved since ethanol now stays twice as long above the threshold
+            Poison: 0.25 # WOLFGATE(WolfChem): was 1, scaled to the slower clearance
       # dwarves take less toxin damage and heal a marginal amount of brute
       # - !type:HealthChange
       #   conditions:
@@ -181,7 +218,7 @@
           type: Dwarf
         damage:
           groups:
-            Brute: -0.5 # WOLFGATE(WolfChem): halved since ethanol now stays twice as long above the threshold
+            Brute: -0.25 # WOLFGATE(WolfChem): was -1, scaled to the slower clearance
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold
@@ -190,13 +227,13 @@
           type: Yowie
         damage:
           groups:
-            Brute: -0.5 # WOLFGATE(WolfChem): halved since ethanol now stays twice as long above the threshold
+            Brute: -0.25 # WOLFGATE(WolfChem): was -1, scaled to the slower clearance
       - !type:ChemVomit
-        probability: 0.02 # WOLFGATE(WolfChem): halved since ethanol now stays twice as long above the threshold
+        probability: 0.01 # WOLFGATE(WolfChem): was 0.04, scaled to the slower clearance
         conditions:
         - !type:ReagentThreshold
           reagent: Ethanol
-          min: 12
+          min: 26 # WOLFGATE(WolfChem): was 12, raised since ethanol builds up further at the slower clearance
         # dwarves immune to vomiting from alcohol
         - !type:OrganType
           type: Dwarf
@@ -207,9 +244,6 @@
       - !type:Drunk
         boozePower: 2
         perUnitInBlood: 10 # WOLFGATE(WolfChem): drunkenness follows the ethanol left in the blood
-      - !type:WGDose # priv
-        profile: Alcohol
-        perUnit: 1
 
 - type: reagent
   id: Gin
@@ -258,12 +292,14 @@
   physicalDesc: reagent-physical-desc-sweet
   flavor: watermelon
   color: "#00FF33"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/emeraldglass.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: true
+  # WOLFGATE END
 
 - type: reagent
   id: NTCahors
@@ -345,20 +381,14 @@
   physicalDesc: reagent-physical-desc-strong-smelling
   flavor: sake
   color: "#DDDDDD"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/sakeglass.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
-  metabolisms:
-    Drink:
-      effects:
-      - !type:SatiateThirst
-        factor: 2
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.2
+  # WOLFGATE END
 
 - type: reagent
   id: Tequila
@@ -789,12 +819,14 @@
   physicalDesc: reagent-physical-desc-milky
   flavor: coconutrum
   color: "#cccbc8"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/coconutrum.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  # WOLFGATE END
   metabolisms:
     Drink:
       effects:
@@ -812,12 +844,14 @@
   physicalDesc: reagent-physical-desc-citric
   flavor: cosmopolitan
   color: "#f73030"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/cosmopolitan.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 3
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  # WOLFGATE END
   metabolisms:
     Drink:
       effects:
@@ -1373,12 +1407,14 @@
   physicalDesc: reagent-physical-desc-refreshing
   flavor: painkiller
   color: "#e6cb47"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/painkiller.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 6
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  # WOLFGATE END
   metabolisms:
     Drink:
       effects:
@@ -1419,20 +1455,14 @@
   physicalDesc: reagent-physical-desc-ferrous
   flavor: redmead
   color: "#bc5550"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/red_meadglass.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 5
   metamorphicFillBaseName: fill-
-  metamorphicChangeColor: true
-  metabolisms:
-    Drink:
-      effects:
-      - !type:SatiateThirst
-        factor: 2
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.2
+  metamorphicChangeColor: false
+  # WOLFGATE END
   fizziness: 0.4
 
 - type: reagent
@@ -1443,20 +1473,14 @@
   physicalDesc: reagent-physical-desc-tropical
   flavor: pinacolada
   color: "#e8dba4"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/pinacolada.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 6
   metamorphicFillBaseName: fill-
-  metamorphicChangeColor: true
-  metabolisms:
-    Drink:
-      effects:
-      - !type:SatiateThirst
-        factor: 2
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.2
+  metamorphicChangeColor: false
+  # WOLFGATE END
 
 - type: reagent
   id: Sbiten
@@ -1719,12 +1743,14 @@
   physicalDesc: reagent-physical-desc-strong-smelling
   flavor: vodkatonic
   color: "#0064C8"
+  # WOLFGATE(DrinkPorts) START: fill-level glass sprite from upstream #33570
   metamorphicSprite:
     sprite: Objects/Consumable/Drinks/vodkatonicglass.rsi
     state: icon_empty
   metamorphicMaxFillLevels: 5
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  # WOLFGATE END
   metabolisms:
     Drink:
       effects:
@@ -2011,25 +2037,29 @@
   fizziness: 0.25
 
 - type: reagent
-  id: BlueHawaiian
-  name: reagent-name-blue-hawaiian
+  id: ZombieCocktail
+  name: reagent-name-zombiecocktail
   parent: BaseAlcohol
-  desc: reagent-desc-blue-hawaiian
-  physicalDesc: reagent-physical-desc-tropical
-  flavor: bluehawaiian
-  color: "#47687b"
+  desc: reagent-desc-zombiecocktail
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: zombiecocktail
+  color: "#d17844"
   metamorphicSprite:
-    sprite: Objects/Consumable/Drinks/bluehawaiian.rsi
-    state: icon
+    sprite: Objects/Consumable/Drinks/zombiecocktail.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
-        factor: 2
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.2
+        - !type:SatiateThirst
+          factor: 1
+        - !type:AdjustReagent
+          reagent: Ethanol
+          amount: 0.25
 
+# WOLFGATE(DrinkPorts) START: upstream cocktails (space-station-14#33570)
 - type: reagent
   id: Caipirinha
   name: reagent-name-caipirinha
@@ -2297,26 +2327,4 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.2
-
-- type: reagent
-  id: ZombieCocktail
-  name: reagent-name-zombiecocktail
-  parent: BaseAlcohol
-  desc: reagent-desc-zombiecocktail
-  physicalDesc: reagent-physical-desc-strong-smelling
-  flavor: zombiecocktail
-  color: "#d17844"
-  metamorphicSprite:
-    sprite: Objects/Consumable/Drinks/zombiecocktail.rsi
-    state: icon_empty
-  metamorphicMaxFillLevels: 4
-  metamorphicFillBaseName: fill-
-  metamorphicChangeColor: false
-  metabolisms:
-    Drink:
-      effects:
-      - !type:SatiateThirst
-        factor: 1
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.25
+# WOLFGATE END

@@ -48,7 +48,8 @@ becomes a meal from raw ingredients in one step.
   knife, then *Put together* (alt-click). A recipe's reagents come from containers on the board and from a vessel it
   uses up, such as a bowl of water; a recipe of reagents alone (pancake batter) needs nothing solid, and food drained
   dry for a reagent, such as an egg, is used up. Our cookware stands in for kitchen ware a recipe asks for
-  (`WGStandIn`: the wooden bowl for `FoodBowlBig`, the platter for plates and tins, the cup for a glass). The window's
+  (`WGStandIn`: the wooden bowl for `FoodBowlBig`, the platter for plates and tins, the cup for a glass), and a caught
+  fish's fillet for carp, which the food-o-mat takes too (`MicrowaveSystem.StandIns.cs`). The window's
   *Make* button puts together one dish by name when the board holds enough for several. Our raw dishes and the
   game's assembler recipes come out ready to cook or eat; every game oven or microwave recipe comes out as an unbaked
   dish (`WGRawKitchenDish`) that still has to be cooked in a hearth's oven or pan. A secret recipe (`secretRecipe`) is offered only by a board within reach of a hearth that
@@ -95,6 +96,7 @@ the script back in line first.
 
 ### Server
 
+- [`Content.Server/_WG/Cooking/MicrowaveSystem.StandIns.cs`](MicrowaveSystem.StandIns.cs)
 - [`Content.Server/_WG/Cooking/MoverController.WGHelm.cs`](MoverController.WGHelm.cs)
 - [`Content.Server/_WG/Cooking/WGCookingComponents.cs`](WGCookingComponents.cs)
 - [`Content.Server/_WG/Cooking/WGCookingSystem.Brewing.cs`](WGCookingSystem.Brewing.cs)
@@ -178,6 +180,7 @@ the script back in line first.
 - [`Resources/Prototypes/_WG/Cooking/handcraft.yml`](../../../Resources/Prototypes/_WG/Cooking/handcraft.yml)
 - [`Resources/Prototypes/_WG/Cooking/kitchen.yml`](../../../Resources/Prototypes/_WG/Cooking/kitchen.yml)
 - [`Resources/Prototypes/_WG/Cooking/messkit.yml`](../../../Resources/Prototypes/_WG/Cooking/messkit.yml)
+- [`Resources/Prototypes/_WG/Cooking/mocktails.yml`](../../../Resources/Prototypes/_WG/Cooking/mocktails.yml)
 - [`Resources/Prototypes/_WG/Cooking/seasoning.yml`](../../../Resources/Prototypes/_WG/Cooking/seasoning.yml)
 - [`Resources/Prototypes/_WG/Cooking/work.yml`](../../../Resources/Prototypes/_WG/Cooking/work.yml)
 
@@ -186,6 +189,7 @@ the script back in line first.
 - [`Resources/Locale/en-US/_WG/Cooking/brewing.ftl`](../../../Resources/Locale/en-US/_WG/Cooking/brewing.ftl)
 - [`Resources/Locale/en-US/_WG/Cooking/cooking.ftl`](../../../Resources/Locale/en-US/_WG/Cooking/cooking.ftl)
 - [`Resources/Locale/en-US/_WG/Cooking/kitchen.ftl`](../../../Resources/Locale/en-US/_WG/Cooking/kitchen.ftl)
+- [`Resources/Locale/en-US/_WG/Cooking/mocktails.ftl`](../../../Resources/Locale/en-US/_WG/Cooking/mocktails.ftl)
 - [`Resources/Locale/en-US/_WG/Cooking/recipes.ftl`](../../../Resources/Locale/en-US/_WG/Cooking/recipes.ftl)
 
 ### Textures
@@ -200,17 +204,17 @@ the script back in line first.
 
 ### Guidebook
 
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/Brewing.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/Brewing.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/Cooking.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/Cooking.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/Recipes.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/Recipes.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBreads.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBreads.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBrews.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBrews.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesClassics.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesClassics.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesOdds.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesOdds.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSavory.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSavory.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoups.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoups.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoupsPasta.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoupsPasta.xml)
-- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSweets.xml`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSweets.xml)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/Brewing.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/Brewing.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/Cooking.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/Cooking.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/Recipes.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/Recipes.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBreads.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBreads.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBrews.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesBrews.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesClassics.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesClassics.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesOdds.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesOdds.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSavory.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSavory.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoups.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoups.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoupsPasta.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSoupsPasta.md)
+- [`Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSweets.md`](../../../Resources/ServerInfo/_WG/Cooking/Guidebook/RecipesSweets.md)
 
 ### Tools
 
@@ -220,7 +224,11 @@ the script back in line first.
 
 ## Non-modular edits
 
+- [`Content.Server/_NF/Kitchen/EntitySystems/MicrowaveSystem.Assembler.cs`](../../_NF/Kitchen/EntitySystems/MicrowaveSystem.Assembler.cs): a fish fillet counts as carp
 - [`Content.Server/Construction/ConstructionSystem.Initial.cs`](../../Construction/ConstructionSystem.Initial.cs): left the material container behind, blocking every later craft
+- [`Content.Server/Kitchen/EntitySystems/MicrowaveSystem.cs`](../../Kitchen/EntitySystems/MicrowaveSystem.cs)
+  - a fish fillet counts as carp
+  - the contents of a deleted machine are deleted with it
 - [`Content.Shared/Storage/EntitySystems/SharedStorageSystem.cs`](../../../Content.Shared/Storage/EntitySystems/SharedStorageSystem.cs): a mess kit packs by its own size
 - [`Resources/migration.yml`](../../../Resources/migration.yml): Mono's kettle gives way to ours, the only one that brews
 - [`Resources/Prototypes/_Mono/Catalogs/VendingMachines/Inventories/barista.yml`](../../../Resources/Prototypes/_Mono/Catalogs/VendingMachines/Inventories/barista.yml)
@@ -249,9 +257,5 @@ the script back in line first.
   - taken apart, the microwave drops what was in its oven
   - a faster oven-only hearth like its parent; it alone bakes its secret recipes
 - [`Resources/Prototypes/Recipes/Reactions/drinks.yml`](../../../Resources/Prototypes/Recipes/Reactions/drinks.yml): tea powder brews only in a kettle on a hob
-- [`Resources/ServerInfo/Guidebook/Service/Chef.xml`](../../../Resources/ServerInfo/Guidebook/Service/Chef.xml)
-  - the food recipe link opens our recipe pages, which show how the hearth cooks each dish Upstream: [textlink="Click here to see a list of food recipes." link="FoodRecipes"]
-  - link the hands-on cooking guide
-  - dishes are put together on a prep board and cooked on a hearth Upstream: - Check the Wiki (or Food Recipes) guidebook for things you can make, and put all the listed ingredients into a microwave to cook it into a meal.
 
 <!-- WOLFGATE-GENERATED END -->

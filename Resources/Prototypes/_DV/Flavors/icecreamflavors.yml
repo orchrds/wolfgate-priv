@@ -1,4 +1,9 @@
 - type: flavor
+  id: tart
+  flavorType: Complex
+  description: flavor-complex-tart
+
+- type: flavor
   id: IceCreamAppleCaramel
   flavorType: Complex
   description: flavor-complex-icecream-apple-caramel

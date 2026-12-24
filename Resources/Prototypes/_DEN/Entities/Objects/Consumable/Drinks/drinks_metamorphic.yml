@@ -1,5 +1,3 @@
-# Juice
-
 - type: entity
   parent: DrinkGlass
   id: DrinkPomegranateJuiceGlass
@@ -8,7 +6,6 @@
   - type: SolutionContainerManager
     solutions:
       drink:
-        maxVol: 30
         reagents:
         - ReagentId: JuicePomegranate
           Quantity: 30

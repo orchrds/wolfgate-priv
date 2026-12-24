@@ -9,7 +9,7 @@ hotfix tag is merged in instead); it is not a diverging engine.
 
 Players connect with the standard SS14 launcher, which installs engines only from space-wizards' build manifest by
 the version string the server reports. Lupine never changes that string (the publish workflow reads it from
-`RobustToolbox/MSBuild/Robust.Engine.Version.props`, `299.0.0`), so clients run the unpatched upstream engine of the
+`RobustToolbox/MSBuild/Robust.Engine.Version.props`, `299.2.2`), so clients run the unpatched upstream engine of the
 same version. Every patch must
 therefore satisfy one of:
 
@@ -42,6 +42,22 @@ or tile a request touched, and line and grid placement send one request instead 
 v298 also made a fixture's `shape` required (no default unit box) and v299 registers components alphabetically, which
 changes start-up and event order where nothing orders it. Test pairs now fail on errors logged during start-up.
 
+Lupine#26 merged v299.2.2 with two later server changes from upstream (#7341, #7342). The server remembers what it sent a
+client for 60 ticks instead of 20, tells a client only about deleted entities it was sent, and clients repeat their
+inputs until they are acked. It shipped with the limits on clients (Lupine#30) on 2026-12-22, without a live test first.
+
+## Limits on clients (Lupine#30)
+
+Each has a server setting, which its description in `Robust.Shared/CVars.cs` explains; 0 turns a limit off.
+
+- **On:** `net.client_collection_limit`, `net.client_error_limit`, `net.login_timeout`, `net.pvs_ack_timeout`,
+  `net.send_backlog_timeout`, `net.pvs_full_state_limit` with `net.pvs_full_state_window`.
+- **Logged and counted only:** `net.client_budget_messages`, `net.client_budget_bytes`, `net.client_budget_time`,
+  `net.client_budget_transfer_bytes` and `net.client_message_max_bytes`, until `net.client_budget_enforce` is set. Take the
+  limits from the `robust_net_client_*_per_second` metrics with a full server first.
+- **In the log:** search for "acknowledged none of the messages", "has acked no state", "it now gets one every" and
+  "over its". The first two are players who were disconnected and asked to reconnect.
+
 ## v297 rollback and re-land (2026-11-30)
 
 v297 (#913) went live on 2026-11-30, and players rubber-banded through open firelocks and airlocks. It was rolled back the
@@ -60,7 +76,7 @@ On CI, #924's v295 engine lost the `wg-npc` test shard's runner twice, probably 
 Rebased from `wolfgate/v297` onto `v299.0.0` on 2026-12-16, with the fixes then waiting on side branches of the fork
 (pause parking, the eviction subtree, PVS metrics, the full-state guard, the transfer fallback memory) on top.
 Lupine#17 to #20, merged into `wolfgate/v297` the same day, were carried onto it as well (`d2d865585`). Lupine#21
-(`fe748fe61`) is for v299 only. The
+(`fe748fe61`) is for v299 only. Lupine#22 to #24 (`c8b72b349`) followed the live run at peak. The
 event-bus pooled-buffer patch (Lupine#5) is dropped: upstream v298 (#7246, #7262) removed `RaiseLocalOrdered`, and
 every raise now walks the archetype's precomputed handler array, which allocates nothing. Its ordered-dispatch tests
 stay, to pin handler order on the new dispatch. Upstream v298 also added `AnchorStateChangedEvent.Reanchoring`
@@ -127,15 +143,22 @@ partition, so those halves of the first and fourth patches are gone.
 | `pvs: send states over 488 bytes reliably again` | PVS, network | Upstream v299 sends every state unreliably unless forced, and Lidgren drops the fragments of a large one that don't fit its window (see the v299 section). States over `net.pvs_reliable_size` (488 bytes compressed, v297's limit) go reliably and count as acked once sent; 0 gives upstream's behaviour, and it can be changed on a running server. `robust_pvs_states_sent_total{delivery}` and `robust_pvs_state_bytes_total{delivery}` count them, with `net.pvs_session_metrics` on. Lupine#21. |
 | `pvs: skip an empty state when a client is too far behind for dirty lists` | PVS | With PVS off, a client more than 20 ticks behind gets a state built from every entity, and one whose only changes were in a component that player may not see (an owner-only one on someone else's mob) logged an error, which fails a test. It is skipped, as the dirty-list path already did; a state built from tick zero still logs. Lupine#21. |
 | `pvs: count the ack of a forced reliable state after an overflow` | PVS | A client more than 20 ticks behind has an overflow entry for its oldest sent state. An ack for a newer tick discarded the entry and the ack with it, and a forced reliable send always hit that, so every later state held everything in view in full and the client never caught up. The stale entry is discarded and the acked tick is then looked up in the history. Lupine#21. |
+| `net: measure how far each client really trails, and the spread of resends` | PVS, network | `robust_pvs_ack_lag_ticks` counts a reliable send as an ack, so it reads one tick whatever the client gets. `robust_pvs_client_ack_age_ticks` is the age of the newest tick the client itself acked, for every session every tick: its round trip, its state buffer and any time its states are held up. `robust_net_connection_rtt_seconds` and `robust_net_connection_resent_ratio` sample each connection every `net.connection_metrics_interval` seconds (10; 0 turns it off), so a few bad links can be told from a fault everyone has. No player is named. Lupine#22. |
+| `deps: System.Text.Json 10.0.16` | Dependencies | 10.0.0 has two high severity denial of service vulnerabilities (GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89). Lupine#23. |
+| `tests: a late dispose no longer kills a pair another test has borrowed` | Test pool | A test returns its pair to the pool and then disposes it. A test running in parallel could borrow it in between, and the dispose killed it there, failing both. Pairs record who borrowed and who returned them, and a dispose from a test that has returned the pair leaves the next borrower's alone. Lupine#24. |
+| `log: write the console and the log file from one thread`, and a follow-up | Logging | The console handler writes and flushes under a lock that every logging thread takes, so a stuck console stopped the game thread for up to 5.3 s. A log call now queues its rendered line and one background thread writes the console and the file. A full queue drops new lines and says so in the log; fatal lines, shutdown and exit wait for the queue, 5 s at most. `log.writer_thread` (on, read at startup). `robust_log_queue_lines`, `robust_log_dropped_lines_total{reason}`, `robust_log_longest_write_seconds`. Lupine#27. |
+| `physics: don't queue a proxy that grid traversal has just replaced` | Physics | A grid moving over a loose body with two fixtures takes it aboard, which replaces its proxies while the contact search is still collecting them. The replaced one was queued and tripped `FindPairs`' collision assert on a worker. It is now skipped, as the new one is queued already. Upstream master has the same loop. Lupine#28. |
+| `upstream v299.2.2, #7341 and #7342`, with two fixes | PVS, input | See the v299 section. Acked and already held entities don't count against upstream's cap on unacked entering entities, and evictions go on the per-client deletion list. Lupine#26. |
+| `net: limits on what one client can send and cost` | Network, PVS, serialization | See "Limits on clients". A throw while handling one packet, or gathering one player's view, no longer affects the others in the batch. Lupine#30. |
 
 Tests: `Robust.Server.IntegrationTests/GameStates/PvsEvictionTest.cs`, `PvsRangeLimitedGridTest.cs`, `PvsForceDeltaTest.cs`,
-`NetTrafficStatsTest.cs`, `PvsFullStateGuardTest.cs`, `PvsSessionMetricsTest.cs`, `PvsSessionForceDeltaTest.cs`, `PvsSharedStatesTest.cs`, `PvsStateDeliveryTest.cs`, `Robust.Server.IntegrationTests/Network/TransferFallbackTest.cs`,
+`NetTrafficStatsTest.cs`, `PvsFullStateGuardTest.cs`, `PvsSessionMetricsTest.cs`, `PvsSessionForceDeltaTest.cs`, `PvsSharedStatesTest.cs`, `PvsStateDeliveryTest.cs`, `ClientLagMetricsTest.cs`, `Robust.Server.IntegrationTests/Network/TransferFallbackTest.cs`, `Robust.Server.IntegrationTests/Log/LogWriteQueueTest.cs`,
 `Robust.Shared.IntegrationTests/Physics/FarOriginPrecision_Test.cs`, `FarGridPrecision_Test.cs`, `AwakeContacts_Test.cs`,
 `IslandListPool_Test.cs`, `PausedBodySleep_Test.cs`, `BodilessMovedGrid_Test.cs`, `Robust.Shared.IntegrationTests/Map/GridReAnchorEvents_Tests.cs`,
-`Robust.Shared.IntegrationTests/EntitySerialization/StagedGridLoadTest.cs`,
+`Robust.Shared.IntegrationTests/EntitySerialization/StagedGridLoadTest.cs`, `Robust.Shared.IntegrationTests/Testing/TestPairReturnTest.cs`,
 `Robust.Shared.IntegrationTests/GameObjects/EntityEventBusTests.OrderedDispatchBuffer.cs`,
 `Robust.Shared.IntegrationTests/Toolshed/ToolshedSessionTest.cs`, `Robust.Shared.IntegrationTests/Threading/ParallelCallerRuns_Test.cs`, `Robust.Shared.IntegrationTests/Physics/ProxyMargin_Test.cs`,
-`Robust.Shared.IntegrationTests/Physics/PhysicsPhaseMetrics_Test.cs`, `BroadphaseTreeMetrics_Test.cs`.
+`Robust.Shared.IntegrationTests/Physics/PhysicsPhaseMetrics_Test.cs`, `BroadphaseTreeMetrics_Test.cs`, `GridTraversalProxy_Test.cs`.
 
 ## Working on Lupine
 

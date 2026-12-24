@@ -209,7 +209,8 @@ then an attacker it is answering (above), then a neighbour's target in reach. Fr
 - *Glyph swarm* (every 30 s, 2.5 km, shielded targets only): eight missiles that guns can't hit, 3,000 shield heat each,
   barely a scratch on a hull. They are `WGPyramidMissile`s flown by the Pyramid's system with no Pyramid behind them.
 - *Reality waves* (every 10 s, 600 m): each foe a wave reaches loses half its speed, and those aboard take Drift.
-- *Rallied crews*: every 2 s, NPC crews within 1.5 km not of the target's own kind are told it is a threat.
+- *Rallied crews*: every 2 s, NPC crews within 1.5 km are told the target is a threat. Ships on the target's side (its
+  faction, formation or kind) and ships that are themselves fighting the station don't answer.
 - *Live beams*: a standing beam burns any foe or Monolith carrier within 40 m of it about once a second.
 - *Rejection*: a ship hitting a station's hull or wall faster than 4 m/s is thrown 500 m out from it.
 - *A core that holds*: a core knocked loose but still on its station sets itself back down on fresh deck for 3,000
@@ -262,7 +263,8 @@ the shadow and watches the viewer (`black_hole.swsl`, set in `StarOverlay.BlackH
 **The Choir.** A player at 80 Drift or more is offered the song once a round (`WGChoirSystem`): a popup, a line in chat
 and an "Answer the song" action for five minutes. Using it is the only way in: two confirmation dialogs spell out the
 coin toss, then half join and half die where they stand and rise as Remade, with the player in the Remade
-(`WGDeepRisingSystem.Raise`). Members are `Unrevivable`; one lying dead 30 s turns Remade and takes the player with it.
+(`WGDeepRisingSystem.Raise`). A body that can never turn, such as a cyborg's, always joins; one only necrotoxin
+protects loses the offer when the toss goes against it. Members are `Unrevivable`; one lying dead 30 s turns Remade and takes the player with it.
 Members show a white C on red (`WGChoirFaction`) to ghosts, admins and each other, carry the `WGMindRoleChoir`
 antagonist role, and their PDA examines with red glyphs (`WGChoirMarkComponent`). Surgeons can cut the song out
 (`WGSurgeryExciseSong`, `WGSongExcisionSystem`): saw the skull, then excise with a shard of exotic matter (used up),
@@ -519,7 +521,7 @@ open a breach. A carrier's band and Drift are on its `WGDriftComponent` in VV.
 
 ### Guidebook
 
-- [`Resources/ServerInfo/_WG/Lattice/Guidebook/Lattice.xml`](../../../Resources/ServerInfo/_WG/Lattice/Guidebook/Lattice.xml)
+- [`Resources/ServerInfo/_WG/Lattice/Guidebook/Lattice.md`](../../../Resources/ServerInfo/_WG/Lattice/Guidebook/Lattice.md)
 
 ### Tools
 
@@ -561,7 +563,6 @@ open a breach. A carrier's band and Drift are on its `WGDriftComponent` in VV.
   - wider Lattice bands, Feedback 50-66 km
   - the Coda has the fewest rocks of all
   - only the low-tier drones out past the hold, rarest in the Coda
-- [`Resources/Prototypes/_NF/Guidebook/nf14.yml`](../../../Resources/Prototypes/_NF/Guidebook/nf14.yml): the bands, Drift, exotic matter and the anchors
 - [`Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml`](../../../Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml): status icons draw on cyborgs, so a Choir cyborg shows the Choir's mark
 - [`Resources/Prototypes/Entities/Structures/Machines/lathe.yml`](../../../Resources/Prototypes/Entities/Structures/Machines/lathe.yml): Drift stabiliser, anchor charm and relay anchor recipes
 

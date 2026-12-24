@@ -1,102 +1,102 @@
+# WOLFGATE(AdultContent): adult items from Panta-Rhei
+# Commit ee9759ff3cd1a71023b86c0eec00bb6c2afd7475 of Euphoria-Station/Panta-Rhei, AGPL-3.0. Each prototype is only the plain
+# wrapping; WGAdultContent holds what is inside, for players with Adult content on.
+
+# Without upstream's hit sound, which has no stated source or license.
+
 - type: entity
-  parent: BaseItem
-  id: BaseWhip
   abstract: true
+  parent: WGAdultItemBase
+  id: BaseWhip
   components:
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
       types:
         Slash: 2
-    #heavyRateModifier: 0.5
-    #heavyDamageBaseModifier: 1.75
-    #heavyStaminaCost: 10
-    #maxTargets: 1
     angle: 120
     animation: WeaponArcSlash
-  ## SOUND NOT ACTUALLY ADDED AND I'M LAZY SO I'M JUST COMMENTING IT OUT SO IT STOPS THROWING ERRORS
-  #  soundHit:
-  #    path: /Audio/_Floof/Lewd/whip.ogg
   - type: StaminaDamageOnHit
-    damage: 20
+    damage: 5
   - type: StaminaDamageOnCollide
-    damage: 20
+    damage: 5
   - type: StaticPrice
     price: 60
   - type: Item
     size: Normal
-  - type: Tag
-    tags:
-     - Whip
 
 - type: entity
   parent: BaseWhip
   id: WhipPink
-  name: pink whip
-  description: A pink whip for discipline!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Weapons/whip_pink.rsi
-    state: icon
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-WhipPink
+      sprite: _Floof/Objects/Fun/Lewd/Weapons/whip_pink.rsi
+      layers:
+      - state: icon
 
 - type: entity
   parent: BaseWhip
   id: WhipTeal
-  name: teal whip
-  description: A teal whip for discipline!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Weapons/whip_teal.rsi
-    state: icon
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-WhipTeal
+      sprite: _Floof/Objects/Fun/Lewd/Weapons/whip_teal.rsi
+      layers:
+      - state: icon
 
 - type: entity
   parent: BaseWhip
   id: WhipPinkCrotch
-  name: pink crotch whip
-  description: A pink crotch whip for discipline!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Weapons/crotch_pink.rsi
-    state: icon
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-WhipPinkCrotch
+      sprite: _Floof/Objects/Fun/Lewd/Weapons/crotch_pink.rsi
+      layers:
+      - state: icon
 
 - type: entity
   parent: BaseWhip
   id: WhipTealCrotch
-  name: teal crotch whip
-  description: A teal crotch whip for discipline!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Weapons/crotch_teal.rsi
-    state: icon
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-WhipTealCrotch
+      sprite: _Floof/Objects/Fun/Lewd/Weapons/crotch_teal.rsi
+      layers:
+      - state: icon
 
 - type: entity
   parent: BaseWhip
   id: SpankPinkPaddle
-  name: pink paddle
-  description: A pink paddle for spanking your naughty pal!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Weapons/spank_pink.rsi
-    state: icon
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-SpankPinkPaddle
+      sprite: _Floof/Objects/Fun/Lewd/Weapons/spank_pink.rsi
+      layers:
+      - state: icon
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
       types:
         Blunt: 4
-    #heavyDamageBaseModifier: 1.25
 
 - type: entity
   parent: BaseWhip
   id: SpankTealPaddle
-  name: teal paddle
-  description: A teal paddle for spanking your naughty pal!
   components:
-  - type: Sprite
-    sprite: _Floof/Objects/Fun/Lewd/Weapons/spank_teal.rsi
-    state: icon
+  - type: WGAdultContent
+    look:
+      text: wg-adult-item-SpankTealPaddle
+      sprite: _Floof/Objects/Fun/Lewd/Weapons/spank_teal.rsi
+      layers:
+      - state: icon
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
       types:
         Blunt: 4
-    #heavyDamageBaseModifier: 1.25
