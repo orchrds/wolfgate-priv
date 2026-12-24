@@ -97,7 +97,7 @@ public sealed partial class NumobSystem : EntitySystem
     private EntityQuery<MobSensesComponent> _sensesQuery;
 
     /// <summary>How many living mobs run numob.</summary>
-    public int Count { get; private set; }
+    public new int Count { get; private set; }
 
     /// <summary>
     /// Whether any numob work is needed: at least one living mob runs it, with the cvar on or in a family that
@@ -311,7 +311,7 @@ public sealed partial class NumobSystem : EntitySystem
     private string? PrototypeRoot(EntityUid uid)
     {
         return MetaData(uid).EntityPrototype is { } prototype
-               && prototype.TryGetComponent<HTNComponent>(out var original, _factory)
+               && prototype.TryComp<HTNComponent>(out var original, _factory)
             ? original.RootTask.Task
             : null;
     }
@@ -697,7 +697,7 @@ public sealed partial class NumobSystem : EntitySystem
     /// <summary>Copies a registry entry's data fields onto the mob's component of that name, keeping its runtime state.</summary>
     private void CopyOnto(EntityUid uid, string name, EntityPrototype.ComponentRegistryEntry entry)
     {
-        if (!EntityManager.TryGetComponent(uid, _factory.GetRegistration(name).Type, out var existing))
+        if (!TryComp(uid, _factory.GetRegistration(name).Type, out var existing))
             return;
 
         object? target = existing;
@@ -930,7 +930,11 @@ public sealed partial class NumobSystem : EntitySystem
         var position = _transform.GetWorldPosition(uid);
         if (!TryComp<NPCSteeringComponent>(uid, out var steering)
             || steering.Status != SteeringStatus.Moving
+            // The first look at a new mob has no earlier position to compare with.
+            || senses.StuckSince == TimeSpan.Zero
             || (position - senses.StuckPosition).Length() > senses.StuckDistance
+            // What it walked to was deleted, so there is nowhere left to be stuck on the way to.
+            || !steering.Coordinates.IsValid(EntityManager)
             // A mob standing beside what it walks to, such as its melee target, is where it wants to be.
             || (_transform.ToMapCoordinates(steering.Coordinates).Position - position).Length() <= senses.StuckNear
             // A mob breaking through an obstacle stands still while its swings land, and between them.
@@ -1172,7 +1176,7 @@ public sealed partial class NumobSystem : EntitySystem
     private static readonly string[] DecisionNames = Enum.GetNames<MobDecisionKind>();
 
     /// <summary>Records one of numob's own decisions in the mob's log and counts it.</summary>
-    public void Log(EntityUid uid, MobDecisionKind kind, MapCoordinates? position = null, float score = 0f)
+    public new void Log(EntityUid uid, MobDecisionKind kind, MapCoordinates? position = null, float score = 0f)
     {
         if (_trace && TryComp<NumobComponent>(uid, out var ai))
             TraceDecision((uid, ai), kind, position, score);
@@ -1183,7 +1187,7 @@ public sealed partial class NumobSystem : EntitySystem
     /// Records a decision another module names in the mob's log and counts it, while
     /// <see cref="NumobCVars.NumobDecisionLog"/> is on.
     /// </summary>
-    public void Log(EntityUid uid, string kind, MapCoordinates? position = null, float score = 0f)
+    public new void Log(EntityUid uid, string kind, MapCoordinates? position = null, float score = 0f)
     {
         if (!_decisionLog || !TryComp<NumobComponent>(uid, out var ai))
             return;
@@ -1258,7 +1262,7 @@ public sealed partial class NumobSystem : EntitySystem
         foreach (var tile in MobHazardSystem.TilesOutward(origin, range))
         {
             if (_map.TryGetTileRef(grid, gridComp, tile, out var tileRef) && !tileRef.Tile.IsEmpty
-                || _map.GetAnchoredEntitiesEnumerator(grid, gridComp, tile).MoveNext(out _))
+                || _map.GetAnchoredEntities(grid, gridComp, tile).MoveNext(out _))
                 continue;
 
             open = _map.GridTileToLocal(grid, gridComp, tile);
@@ -1283,8 +1287,8 @@ public sealed partial class NumobSystem : EntitySystem
     /// <summary>Whether the mob can fly, swims through space or uses a jetpack.</summary>
     public bool CanMoveInSpace(EntityUid uid)
     {
-        return HasComp<CanMoveInAirComponent>(uid)
-            || HasComp<MovementAlwaysTouchingComponent>(uid)
+        // CanMoveInAir doesn't count: every species has it for z-levels, and it gives no hold on anything in open space.
+        return HasComp<MovementAlwaysTouchingComponent>(uid)
             || HasComp<JetpackUserComponent>(uid)
             // The pack is off while the mob stands still, and goes on once it moves off a grid.
             || _gear.HasJetpack(uid);
@@ -1377,7 +1381,8 @@ public sealed partial class NumobSystem : EntitySystem
 
     /// <summary>
     /// The circle round the place the mob fetches things from: its home area when it has one, else its home grid,
-    /// else the grid it stands on. False off any grid.
+    /// else the grid it stands on. False off any grid, and for a grid or area with no size yet, such as a grid with no
+    /// tiles: the lookup needs a positive radius.
     /// </summary>
     public bool TryGetHomeReach(EntityUid uid, out MapCoordinates centre, out float radius)
     {
@@ -1404,7 +1409,7 @@ public sealed partial class NumobSystem : EntitySystem
             return false;
 
         centre = BoxCircle(grid.Value, box, out radius);
-        return true;
+        return radius > 0f;
     }
 
     /// <summary>The circle round a box in the grid's local coordinates, on the map.</summary>
@@ -1426,8 +1431,8 @@ public sealed partial class NumobSystem : EntitySystem
 
     /// <summary>
     /// The circle round the whole ship the mob stands on, for a search that covers the ship and not only its own
-    /// range. False off a ship or on one too big (<see cref="IsSearchedWhole"/>). Keep only what is on
-    /// <paramref name="grid"/>: the circle reaches past the hull.
+    /// range. False off a ship, on one too big (<see cref="IsSearchedWhole"/>) or on one with no tiles. Keep only what
+    /// is on <paramref name="grid"/>: the circle reaches past the hull.
     /// </summary>
     public bool TryGetShipReach(EntityUid uid, out EntityUid grid, out MapCoordinates centre, out float radius)
     {
@@ -1439,7 +1444,7 @@ public sealed partial class NumobSystem : EntitySystem
 
         grid = on;
         centre = BoxCircle(on, Comp<MapGridComponent>(on).LocalAABB, out radius);
-        return true;
+        return radius > 0f;
     }
 
     /// <summary>

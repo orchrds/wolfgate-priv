@@ -1,24 +1,24 @@
+// WOLFGATE(Speech): ported from Impstation (AGPL-3.0)
+
 using System.Text.RegularExpressions;
-using Content.Server.Speech.Components;
-using Content.Server.Speech.EntitySystems;
-using Content.Shared.Speech;
+using Content.Server._Impstation.Speech.Components;
+using Content.Server.Speech; // the accent event is server-side here
 
-namespace Content.Server.Speech.EntitySystems;
+namespace Content.Server._Impstation.Speech.EntitySystems;
 
-public sealed class StiltedSpeechSystem : EntitySystem
+public sealed partial class StiltedSpeechSystem : EntitySystem
 {
-	    // @formatter:off
-	    private static readonly Regex RegexStartOfWord = new(@"(?:^|\s)([a-z])");
+    // @formatter:off
+    private static readonly Regex RegexStartOfWord = new(@"(?:^|\s)([a-z])");
     // @formatter:on
 
     public override void Initialize()
     {
         base.Initialize();
-
         SubscribeLocalEvent<StiltedSpeechComponent, AccentGetEvent>(OnAccent);
     }
 
-    private void OnAccent(EntityUid uid, StiltedSpeechComponent component, AccentGetEvent args)
+    private void OnAccent(Entity<StiltedSpeechComponent> entity, ref AccentGetEvent args)
     {
         var message = args.Message;
 

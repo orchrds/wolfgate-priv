@@ -19,7 +19,9 @@ using Content.Server.Cargo.Systems;
 using Content.Server.Carrying;
 using Content.Server.Chat.Systems;
 using Content.Server.Stack;
+using Content.Server._WG.BankLedger;
 using Content.Server._WG.ShipCommand;
+using Content.Shared._WG.BankLedger;
 using Content.Shared._WG.ShipCommand;
 using Content.Shared.Chat;
 using Content.Shared.Climbing.Components;
@@ -295,7 +297,7 @@ public sealed partial class TraderSystem : EntitySystem
             return;
 
         var coords = new EntityCoordinates(gridUid, _map.TileCenterToVector(gridUid, grid, tile));
-        ent.Comp.ZoneMarkerEntity = Spawn(ent.Comp.ZoneMarker, coords);
+        ent.Comp.ZoneMarkerEntity = SpawnAttachedTo(ent.Comp.ZoneMarker, coords);
     }
 
     private bool TryGetTableTile(Entity<TraderComponent> ent,
@@ -1033,6 +1035,10 @@ public sealed partial class TraderSystem : EntitySystem
         }
 
         var remainder = price - cashTotal - goodsTotal;
+        // A caller that says what the payment is for, such as the shop, keeps its label.
+        var ledger = EntityManager.System<WGBankLedgerSystem>();
+        var (kind, note) = ledger.CurrentReason() ?? (WGBankLedgerKind.Purchase, Name(ent));
+        using var ledgerReason = ledger.Reason(kind, note);
         if (!_bank.TryBankWithdraw(customer, remainder))
         {
             _bank.TryGetBalance(customer, out var balance);
@@ -1166,7 +1172,7 @@ public sealed partial class TraderSystem : EntitySystem
     /// </summary>
     public EntityUid PrintReceipt(Entity<TraderComponent> ent, string name, string content)
     {
-        var paper = Spawn(ent.Comp.ReceiptPrototype, GetOutputCoordinates(ent));
+        var paper = SpawnAttachedTo(ent.Comp.ReceiptPrototype, GetOutputCoordinates(ent));
         _metaData.SetEntityName(paper, name);
 
         if (!TryComp<PaperComponent>(paper, out var paperComp))

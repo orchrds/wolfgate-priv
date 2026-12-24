@@ -9,19 +9,11 @@
     - pomegranate
   - type: Sprite
     sprite: _DEN/Objects/Specific/Hydroponics/pomegranate.rsi
+  - type: Item
+    heldPrefix: produce
   - type: Produce
     seedId: pomegranate
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: JuicePomegranate
-          Quantity: 10
-        - ReagentId: Vitamin
-          Quantity: 5
   - type: Extractable
-    grindableSolutionName: food
     juiceSolution:
       reagents:
       - ReagentId: JuicePomegranate

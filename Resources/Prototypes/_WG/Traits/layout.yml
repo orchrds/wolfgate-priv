@@ -23,6 +23,7 @@
     traits:
     - PrybarProsthetics
     - BionicSpinarette
+    - WGNeuralJack
     - StrikingCalluses
   - name: wg-trait-group-skills
     traits:
@@ -39,6 +40,7 @@
     - Lethargy
     - GlassJaw
     - WGFragility
+    - WGFaintOfHeart
     - Uncloneable
   - name: wg-trait-group-habits
     traits:
@@ -47,8 +49,8 @@
     - WGDependentEmpathogen
     - WGDependentCannabinoid
     - WGDependentNicotine
-    - WGDependentAlcohol # priv
-    - WGDependentAphrodisiac # priv
+    - WGDependentAphrodisiac
+    - WGDependentAlcohol
   - name: wg-trait-group-light-sensitivity
     traits:
     - MildLightSensitivity
@@ -58,6 +60,7 @@
     traits:
     - Ironman
     - Heretic
+    - WGShelfBorn
 
 - type: wgTraitLayout
   id: Disabilities
@@ -93,12 +96,16 @@
     - WGPseudobulbarAffect
     - Snoring
     - WGPhotographer
+    - WGPettable
+    - WGTouchAverse
   - name: wg-trait-group-body
     traits:
     - LightweightDrunk
     - WGIlluminated
     - WGHemophagia
     - WGHemophagiaMasquerade
+    - WGTheobromineTolerance
+    - WGClearThrough
 
 - type: wgTraitLayout
   id: SpeechTraits
@@ -128,8 +135,9 @@
     - Liar
     - WGCanineTraits
     - WGAvianTraits
-    - NoContractions # priv
-    - StiltedSpeech # priv
+    - WGReptilianTraits
+    - StiltedSpeech
+    - NoContractions
 
 - type: wgTraitLayout
   id: LanguageTraits
@@ -158,3 +166,34 @@
 - type: wgTraitLayout
   id: Height
   priority: 5
+
+- type: wgTraitLayout
+  id: WGAllergies
+  priority: 6
+  groups:
+  - name: wg-trait-group-allergy-severity
+    traits:
+    - WGAllergyMild
+    - WGAllergySevere
+  - name: wg-trait-group-allergy-food
+    traits:
+    - WGAllergyDairy
+    - WGAllergyEgg
+    - WGAllergyWheat
+    - WGAllergySoy
+    - WGAllergyChocolate
+    - WGAllergyGarlic
+    - WGAllergyChilli
+    - WGAllergyCitrus
+    - WGAllergyAlcohol
+    - WGAllergyNicotine
+  - name: wg-trait-group-allergy-medicine
+    traits:
+    - WGAllergyBicaridine
+    - WGAllergyKelotane
+    - WGAllergyDylovene
+    - WGAllergyInaprovaline
+    - WGAllergyTricordrazine
+    - WGAllergyAntibiotic
+    - WGAllergyPainkiller
+    - WGAllergyOpiate

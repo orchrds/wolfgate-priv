@@ -203,6 +203,13 @@ public sealed partial class WGEncounterShip
     [DataField]
     public ProtoId<WGCrewProfilePrototype>? Profile;
 
+    /// <summary>
+    /// Numob traits (<c>mobTrait</c>) this ship's crew get after their profile's, such as a ship doctrine of its own:
+    /// an ace flies differently from the rest of its faction. Server prototypes, so named as text.
+    /// </summary>
+    [DataField]
+    public List<string> Traits = new();
+
     /// <summary>Armed guards aboard, on top of the deckhands.</summary>
     [DataField]
     public int Guards;
@@ -280,6 +287,10 @@ public sealed partial class WGEncounterShip
     /// </summary>
     [DataField]
     public bool KnownThreatsOnly;
+
+    /// <summary>Its zones only warn a ship lying still, and fire on it once it gets under way inside the attack range or fires first.</summary>
+    [DataField]
+    public bool SparesParked;
 
     /// <summary>
     /// Takes on only NPC ships: no player ship is warned or fired on by its zones, only answered once its fire runs
